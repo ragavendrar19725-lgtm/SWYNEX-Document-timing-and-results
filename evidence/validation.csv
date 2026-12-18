@@ -1,0 +1,30 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Missing or empty input - all inputs low,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+T02,reset=0 enable=0 input_a=0 input_b=1,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+T03,reset=0 enable=0 input_a=1 input_b=0,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+T04,reset=0 enable=0 input_a=1 input_b=1,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+T05,reset=0 enable=1 input_a=0 input_b=0,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+T06,reset=0 enable=1 input_a=0 input_b=1,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+T07,reset=0 enable=1 input_a=1 input_b=0,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+T08,"Normal input - enabled, both inputs high, no reset",1,1,PASS,evidence/simulation-log.txt and evidence/waveform.png
+T09,reset=1 enable=0 input_a=0 input_b=0,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+T10,reset=1 enable=0 input_a=0 input_b=1,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+T11,reset=1 enable=0 input_a=1 input_b=0,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+T12,reset=1 enable=0 input_a=1 input_b=1,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+T13,reset=1 enable=1 input_a=0 input_b=0,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+T14,reset=1 enable=1 input_a=0 input_b=1,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+T15,reset=1 enable=1 input_a=1 input_b=0,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+T16,Constraint violation - reset high with enable and both inputs high,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+S01_idle,reset=0 enable=0 input_a=0 input_b=0,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+S02_enable_only,reset=0 enable=1 input_a=0 input_b=0,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+S03_a_only,reset=0 enable=1 input_a=1 input_b=0,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+S04_both_on,reset=0 enable=1 input_a=1 input_b=1,1,1,PASS,evidence/simulation-log.txt and evidence/waveform.png
+S05_reset_assert,Directed: reset asserted while output was on,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+06_reset_release,reset=0 enable=1 input_a=1 input_b=1,1,1,PASS,evidence/simulation-log.txt and evidence/waveform.png
+S07_disable,Directed: enable dropped while inputs high,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+S08_reenable,reset=0 enable=1 input_a=1 input_b=1,1,1,PASS,evidence/simulation-log.txt and evidence/waveform.png
+S09_drop_a,reset=0 enable=1 input_a=0 input_b=1,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+S10_drop_b,reset=0 enable=1 input_a=1 input_b=0,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+S11_reset_idle,reset=1 enable=0 input_a=0 input_b=0,0,0,PASS,evidence/simulation-log.txt and evidence/waveform.png
+S12_back_to_on,reset=0 enable=1 input_a=1 input_b=1,1,1,PASS,evidence/simulation-log.txt and evidence/waveform.png
+RAND_200,"200 pseudo-random synthetic cases, seed 42, checked against golden reference model",per reference model,matched in all 200,PASS,evidence/simulation-log.txt Group 3
